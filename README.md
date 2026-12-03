@@ -98,22 +98,28 @@ python -m http.server 4173
 
 建议把 GitHub 作为唯一代码源，本地文件夹只作为备份，不要两边同时改。
 
-当前目录已经执行过 `git init` 并暂存了文件，只差本机 Git 身份和第一次提交：
+代码已推送到 GitHub（public）：
+
+**https://github.com/678yykyy876/wen-yi-zai-dao**
+
+队友第一次拉取：
 
 ```bash
-git config user.name "你的名字"
-git config user.email "你的邮箱"
-git commit -m "feat: initial prototype"
-git remote add origin <你的仓库地址>
-git push -u origin main
+git clone git@github.com:678yykyy876/wen-yi-zai-dao.git
+cd wen-yi-zai-dao
 ```
 
-协作者：
+没有配 SSH 就用 HTTPS 地址：`https://github.com/678yykyy876/wen-yi-zai-dao.git`
+
+打开看效果：直接双击 `index.html`（首页）或 `scarf.html`（诗巾工坊）即可，不需要起服务。
+
+日常提交（三步，之后不用输密码）：
 
 ```bash
-git clone <仓库地址>
-cd wen-yi-zai-dao
-python -m http.server 4173
+git pull
+git add -A
+git commit -m "说明这次改了什么"
+git push
 ```
 
 修改前先 `git pull`；每人开一个分支，例如 `feat/studio`、`fix/mobile`，改完提 PR 或至少让一个人统一合并。不要直接往 `main` 堆未检查的改动。
